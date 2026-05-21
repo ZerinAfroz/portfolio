@@ -230,4 +230,22 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     fetchGitHubProjects();
+
+    // Scroll to top
+    const scrollTopBtn = document.querySelector('.scroll-top');
+    const SCROLL_THRESHOLD = 400;
+
+    const toggleScrollTop = () => {
+        if (window.scrollY > SCROLL_THRESHOLD) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    };
+
+    window.addEventListener('scroll', toggleScrollTop);
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 });
